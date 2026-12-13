@@ -1,6 +1,6 @@
 # Experimental HTTP Relay Handler
 
-A small TypeScript request-relay handler designed for Deno-compatible runtimes. It accepts authenticated JSON requests, forwards an HTTP(S) request, and returns the upstream status, headers, and response body.
+A small TypeScript request-relay handler with a Deno HTTP server entry point. It accepts authenticated JSON requests, forwards an HTTP(S) request, and returns the upstream status, headers, and response body.
 
 This is an experimental component, not a production-ready general-purpose proxy or a security-audited service.
 
@@ -17,7 +17,7 @@ Set `EXIT_NODE_PSK` in the hosting provider's secret/environment settings. Do no
 For a local Deno run, provide the secret through the environment and grant access only to this variable:
 
 ```bash
-deno run --allow-net --allow-env=EXIT_NODE_PSK exit_node.ts
+deno run --allow-net --allow-env=EXIT_NODE_PSK server.ts
 ```
 
 The handler intentionally returns HTTP 503 when the secret is missing or inaccessible. It does not fall back to a built-in default.
